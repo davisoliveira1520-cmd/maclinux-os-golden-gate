@@ -1,0 +1,40 @@
+# Dependências
+node_modules/
+*.o
+*.a
+*.so
+
+# Build
+build/
+dist/
+*.bin
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Configurações locais
+.env
+.env.local
+config.local.json
+
+# Caches
+__pycache__/
+*.pyc
+.cache/
+
+# Proton/Wine
+prefix/
+wineprefix/
+.proton/
