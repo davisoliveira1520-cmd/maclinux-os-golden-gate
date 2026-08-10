@@ -1,0 +1,1730 @@
+orbis-os-ultimate/
+├── boot/
+│   └── grub.cfg
+├── kernel/
+│   ├── orbis_core.c          # Kernel principal
+│   ├── process_manager.c     # Gerenciador de processos
+│   ├── memory_manager.c      # Gerenciador de memória
+│   └── Makefile
+├── drivers/
+│   ├── amd_gaming.c          # Driver AMD otimizado
+│   ├── input_driver.c        # Driver de entrada
+│   └── Makefile
+├── fs/
+│   ├── orbis_fs.c            # Sistema de arquivos
+│   └── Makefile
+├── userspace/
+│   ├── game_turbo.c          # Ferramenta Game Turbo
+│   ├── performance.c         # Monitor de performance
+│   └── Makefile
+├── webui/                    # INTERFACE WINDOWS 11 PRO
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css         # Estilo Windows 11 Pro
+│   └── js/
+│       └── app.js
+├── scripts/
+│   ├── build.sh
+│   ├── run.sh
+│   └── clean.sh
+└── README.md
+```
+
+---
+
+## 🪟 INTERFACE WINDOWS 11 PRO (20% Adicionado)
+
+### `webui/index.html` - Interface Completa
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbis OS - Ultimate Gaming</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== TASKBAR (Windows 11 Style) ===== -->
+<div class="taskbar">
+    <div class="taskbar-left">
+        <button class="start-btn" onclick="toggleStartMenu()">
+            <span class="start-icon">⊞</span>
+        </button>
+        <button class="taskbar-btn" onclick="openSearch()">🔍</button>
+        <button class="taskbar-btn" onclick="openApp('Files')">📁</button>
+        <button class="taskbar-btn" onclick="openApp('Browser')">🌐</button>
+        <button class="taskbar-btn" onclick="openApp('Steam')">🕹️</button>
+    </div>
+    
+    <div class="taskbar-center">
+        <div class="taskbar-apps">
+            <span class="active-app">🟢 Orbis OS</span>
+        </div>
+    </div>
+    
+    <div class="taskbar-right">
+        <button class="taskbar-btn" onclick="toggleWidgets()">📊</button>
+        <button class="taskbar-btn" onclick="toggleAI()">🤖</button>
+        <div class="system-icons">
+            <span>🔊</span>
+            <span>📶</span>
+            <span>🔋</span>
+        </div>
+        <div class="clock" id="clock">10:30</div>
+        <div class="date" id="date">20/05/2025</div>
+    </div>
+</div>
+
+<!-- ===== START MENU (Windows 11 Style) ===== -->
+<div class="start-menu" id="startMenu">
+    <div class="start-header">
+        <div class="start-user">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+                <span class="user-name">OrbisUser</span>
+                <span class="user-status">Online</span>
+            </div>
+        </div>
+        <button class="start-power">⏻</button>
+    </div>
+    
+    <div class="start-search">
+        <input type="text" placeholder="Pesquisar aplicativos, jogos..." id="startSearch" oninput="filterStartMenu()">
+    </div>
+    
+    <div class="start-pinned">
+        <h4>Fixados</h4>
+        <div class="pinned-grid">
+            <div class="pinned-item" onclick="openApp('Game Center')">🎮 Game Center</div>
+            <div class="pinned-item" onclick="openApp('Steam')">🕹️ Steam</div>
+            <div class="pinned-item" onclick="openApp('Discord')">💬 Discord</div>
+            <div class="pinned-item" onclick="openApp('OBS')">📹 OBS</div>
+            <div class="pinned-item" onclick="openApp('AI Hub')">🤖 AI Hub</div>
+            <div class="pinned-item" onclick="openApp('Browser')">🌐 Edge</div>
+        </div>
+    </div>
+    
+    <div class="start-all-apps">
+        <h4>Todos os Apps</h4>
+        <div class="apps-list">
+            <div class="app-item">📦 Game Turbo</div>
+            <div class="app-item">⚡ Performance</div>
+            <div class="app-item">🎮 Game Center</div>
+            <div class="app-item">🕹️ Steam</div>
+            <div class="app-item">💬 Discord</div>
+            <div class="app-item">📹 OBS Studio</div>
+            <div class="app-item">🌐 Browser</div>
+            <div class="app-item">📁 Files</div>
+            <div class="app-item">⚙️ Settings</div>
+            <div class="app-item">🛒 Store</div>
+            <div class="app-item">🤖 AI Hub</div>
+            <div class="app-item">☁️ Cloud Gaming</div>
+            <div class="app-item">⌨️ Terminal</div>
+            <div class="app-item">🎨 Creator Mode</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== DESKTOP ===== -->
+<div class="desktop">
+    <!-- Widgets Overlay -->
+    <div class="widgets-panel" id="widgetsPanel">
+        <div class="widget weather">☀️ 28°C</div>
+        <div class="widget news">📰 Notícias</div>
+        <div class="widget calendar">📅 20/05/2025</div>
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <span>🤖 Orbis AI Assistant</span>
+            <button onclick="toggleAI()">✕</button>
+        </div>
+        <div class="ai-messages">
+            <div class="ai-msg">Olá! Como posso ajudar você hoje?</div>
+        </div>
+        <div class="ai-input">
+            <input type="text" placeholder="Pergunte algo...">
+            <button>➤</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="desktop-content">
+        <!-- Search Bar (Windows 11 Style) -->
+        <div class="search-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Pesquisar aplicativos, jogos, configurações..." id="globalSearch" oninput="searchGlobal()">
+            </div>
+            <div class="search-filters">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Jogos</button>
+                <button class="filter-btn">Apps</button>
+                <button class="filter-btn">Configurações</button>
+            </div>
+        </div>
+
+        <!-- Quick Actions (Windows 11 Style) -->
+        <div class="quick-actions">
+            <div class="quick-card" onclick="enableGameTurbo()">
+                <span class="quick-icon">⚡</span>
+                <span class="quick-label">Game Turbo</span>
+                <span class="quick-status" id="turboStatus">Desativado</span>
+            </div>
+            <div class="quick-card" onclick="enableHyperMode()">
+                <span class="quick-icon">🚀</span>
+                <span class="quick-label">Hyper Mode</span>
+                <span class="quick-status" id="hyperStatus">Desativado</span>
+            </div>
+            <div class="quick-card" onclick="openAI()">
+                <span class="quick-icon">🤖</span>
+                <span class="quick-label">AI Hub</span>
+                <span class="quick-status">Pronto</span>
+            </div>
+            <div class="quick-card" onclick="openCreatorMode()">
+                <span class="quick-icon">🎨</span>
+                <span class="quick-label">Creator Mode</span>
+                <span class="quick-status">Off</span>
+            </div>
+            <div class="quick-card" onclick="openCloudGaming()">
+                <span class="quick-icon">☁️</span>
+                <span class="quick-label">Cloud Gaming</span>
+                <span class="quick-status">Conectar</span>
+            </div>
+        </div>
+
+        <!-- Apps Grid (Windows 11 Style) -->
+        <div class="apps-section">
+            <div class="section-header">
+                <h3>📦 Aplicativos</h3>
+                <span class="see-all" onclick="showAllApps()">Ver todos →</span>
+            </div>
+            <div class="apps-grid" id="appsGrid">
+                <div class="app-card" onclick="openApp('Game Center')">
+                    <div class="app-icon">🎮</div>
+                    <div class="app-name">Game Center</div>
+                    <div class="app-type">Jogos</div>
+                </div>
+                <div class="app-card" onclick="openApp('Steam')">
+                    <div class="app-icon">🕹️</div>
+                    <div class="app-name">Steam</div>
+                    <div class="app-type">Jogos</div>
+                </div>
+                <div class="app-card" onclick="openApp('Discord')">
+                    <div class="app-icon">💬</div>
+                    <div class="app-name">Discord</div>
+                    <div class="app-type">Social</div>
+                </div>
+                <div class="app-card" onclick="openApp('OBS Studio')">
+                    <div class="app-icon">📹</div>
+                    <div class="app-name">OBS Studio</div>
+                    <div class="app-type">Streaming</div>
+                </div>
+                <div class="app-card" onclick="openApp('Browser')">
+                    <div class="app-icon">🌐</div>
+                    <div class="app-name">Browser</div>
+                    <div class="app-type">Navegador</div>
+                </div>
+                <div class="app-card" onclick="openApp('Files')">
+                    <div class="app-icon">📁</div>
+                    <div class="app-name">Files</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('Terminal')">
+                    <div class="app-icon">⌨️</div>
+                    <div class="app-name">Terminal</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('Settings')">
+                    <div class="app-icon">⚙️</div>
+                    <div class="app-name">Settings</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('Store')">
+                    <div class="app-icon">🛒</div>
+                    <div class="app-name">Store</div>
+                    <div class="app-type">Loja</div>
+                </div>
+                <div class="app-card" onclick="openApp('AI Hub')">
+                    <div class="app-icon">🤖</div>
+                    <div class="app-name">AI Hub</div>
+                    <div class="app-type">Inteligência</div>
+                </div>
+                <div class="app-card" onclick="openApp('Cloud Gaming')">
+                    <div class="app-icon">☁️</div>
+                    <div class="app-name">Cloud Gaming</div>
+                    <div class="app-type">Jogos</div>
+                </div>
+                <div class="app-card" onclick="openApp('Creator Mode')">
+                    <div class="app-icon">🎨</div>
+                    <div class="app-name">Creator Mode</div>
+                    <div class="app-type">Criador</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recently Played (Windows 11 Style) -->
+        <div class="recent-section">
+            <div class="section-header">
+                <h3>🕹️ Recentemente Jogados</h3>
+                <span class="see-all">Ver todos →</span>
+            </div>
+            <div class="recent-grid">
+                <div class="recent-card" onclick="launchGame('Cyberpunk 2077')">
+                    <div class="recent-icon">🎯</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Cyberpunk 2077</div>
+                        <div class="recent-time">Há 2 horas</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('Minecraft')">
+                    <div class="recent-icon">⛏️</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Minecraft</div>
+                        <div class="recent-time">Há 5 horas</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('Forza Horizon 5')">
+                    <div class="recent-icon">🏎️</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Forza Horizon 5</div>
+                        <div class="recent-time">Há 1 dia</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('Fortnite')">
+                    <div class="recent-icon">🔫</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Fortnite</div>
+                        <div class="recent-time">Há 2 dias</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('GTA V')">
+                    <div class="recent-icon">🚗</div>
+                    <div class="recent-info">
+                        <div class="recent-name">GTA V</div>
+                        <div class="recent-time">Há 3 dias</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel (Windows 11 Widget Style) -->
+    <div class="right-panel">
+        <div class="panel-card performance-card">
+            <div class="panel-header">
+                <h3>📊 Performance</h3>
+                <span class="panel-badge">Ao vivo</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🎮 FPS</span>
+                <span class="stat-value fps" id="fpsValue">144</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">💻 CPU</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 42%; background: linear-gradient(90deg, #00b4d8, #0077b6);"></div>
+                </div>
+                <span class="stat-value" id="cpuValue">42%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🖥️ GPU</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 58%; background: linear-gradient(90deg, #7209b7, #3f37c9);"></div>
+                </div>
+                <span class="stat-value" id="gpuValue">58%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🧠 RAM</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 67%; background: linear-gradient(90deg, #f72585, #b5179e);"></div>
+                </div>
+                <span class="stat-value" id="ramValue">8.0 GB</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🌡️ Temperatura</span>
+                <span class="stat-value" style="color: #f72585;">65°C</span>
+            </div>
+        </div>
+
+        <div class="panel-card turbo-card">
+            <div class="panel-header">
+                <h3>⚡ Game Turbo</h3>
+                <span class="panel-badge">Otimizar</span>
+            </div>
+            <button class="turbo-btn" onclick="enableGameTurbo()">
+                <span class="btn-icon">⚡</span>
+                Ativar Hyper Mode
+            </button>
+            <div class="turbo-features">
+                <div class="turbo-feature"><span>✅</span> CPU Boost</div>
+                <div class="turbo-feature"><span>✅</span> GPU Boost</div>
+                <div class="turbo-feature"><span>✅</span> RAM Cleaner</div>
+                <div class="turbo-feature"><span>✅</span> Low Latency</div>
+            </div>
+            <div class="turbo-status" id="turboStatusText">Status: Standby</div>
+        </div>
+
+        <div class="panel-card ai-card">
+            <div class="panel-header">
+                <h3>🤖 Orbis AI</h3>
+                <span class="panel-badge">Online</span>
+            </div>
+            <div class="ai-status">
+                <span class="ai-dot"></span>
+                "Pronto para ajudar!"
+            </div>
+            <button class="ai-btn" onclick="askAI()">💬 Perguntar ao AI</button>
+        </div>
+
+        <div class="panel-card quick-settings">
+            <div class="panel-header">
+                <h3>⚙️ Configurações Rápidas</h3>
+            </div>
+            <div class="quick-toggle">
+                <span>Wi-Fi</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>Bluetooth</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>Modo Noturno</span>
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>Modo Jogo</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== NOTIFICATIONS (Windows 11 Style) ===== -->
+<div class="notification" id="notification">
+    <div class="notif-content">
+        <span class="notif-icon">🔔</span>
+        <span class="notif-text" id="notifText">Notificação</span>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
+```
+
+---
+
+### `webui/css/style.css` - Estilo Windows 11 Pro Completo
+
+```css
+/* ============================================
+   ORBIS OS - Windows 11 Pro Style
+   ============================================ */
+
+:root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: rgba(255, 255, 255, 0.05);
+    --bg-glass: rgba(255, 255, 255, 0.08);
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --accent-blue: #4facfe;
+    --accent-purple: #7c3aed;
+    --accent-pink: #f72585;
+    --accent-orange: #f59e0b;
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --radius-glass: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif;
+    background: radial-gradient(ellipse at 0% 0%, #0f172a 0%, #030712 70%, #001c55 100%);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+}
+
+/* ============================================
+   TASKBAR - Windows 11 Style
+   ============================================ */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(40px) saturate(1.5);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.taskbar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.start-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.start-icon {
+    font-size: 22px;
+}
+
+.taskbar-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.taskbar-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+.taskbar-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.taskbar-apps {
+    display: flex;
+    gap: 4px;
+}
+
+.active-app {
+    padding: 4px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.taskbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.system-icons {
+    display: flex;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.clock {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.date {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   START MENU - Windows 11 Style
+   ============================================ */
+.start-menu {
+    position: fixed;
+    bottom: 70px;
+    left: 20px;
+    width: 560px;
+    max-height: 600px;
+    background: rgba(20, 25, 45, 0.9);
+    backdrop-filter: blur(60px) saturate(1.8);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: var(--shadow-glass);
+    padding: 20px;
+    z-index: 999;
+    display: none;
+    overflow-y: auto;
+    animation: slideUp 0.25s ease;
+}
+
+.start-menu.active {
+    display: block;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.start-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.start-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.user-status {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.start-power {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.start-power:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.start-search input {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+}
+
+.start-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.start-pinned {
+    margin-top: 16px;
+}
+
+.start-pinned h4 {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.pinned-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.pinned-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.pinned-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.start-all-apps {
+    margin-top: 16px;
+}
+
+.start-all-apps h4 {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.apps-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.apps-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.apps-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.app-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.app-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================
+   DESKTOP
+   ============================================ */
+.desktop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 56px;
+    display: flex;
+    overflow: hidden;
+}
+
+.desktop-content {
+    flex: 1;
+    padding: 20px 30px 20px 30px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.desktop-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.desktop-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* ============================================
+   SEARCH - Windows 11 Style
+   ============================================ */
+.search-container {
+    margin-bottom: 24px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.3s;
+}
+
+.search-box:focus-within {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(79, 172, 254, 0.2);
+    box-shadow: 0 0 30px rgba(79, 172, 254, 0.05);
+}
+
+.search-icon {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-right: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.filter-btn {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-btn.active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+/* ============================================
+   QUICK ACTIONS - Windows 11 Style
+   ============================================ */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.quick-card {
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.quick-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.quick-icon {
+    font-size: 24px;
+}
+
+.quick-label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.quick-status {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   APPS GRID - Windows 11 Style
+   ============================================ */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.section-header h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.see-all {
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.see-all:hover {
+    color: var(--accent-blue);
+}
+
+.apps-section {
+    margin-bottom: 28px;
+}
+
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.app-card {
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.app-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-glass);
+}
+
+.app-icon {
+    font-size: 32px;
+    margin-bottom: 4px;
+}
+
+.app-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.app-type {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   RECENTLY PLAYED
+   ============================================ */
+.recent-section {
+    margin-bottom: 28px;
+}
+
+.recent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.recent-card {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.recent-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.recent-icon {
+    font-size
+orbis-os-ultimate/
+├── boot/
+│   ├── grub.cfg
+│   └── splash.png
+├── kernel/
+│   ├── orbis_core.c
+│   ├── process_manager.c
+│   ├── memory_manager.c
+│   ├── scheduler_orbis.c
+│   └── Makefile
+├── drivers/
+│   ├── amd_gaming.c
+│   ├── input_driver.c
+│   ├── network_bsd.c         # FreeBSD network stack
+│   └── Makefile
+├── fs/
+│   ├── orbis_fs.c
+│   ├── zfs_wrapper.c         # FreeBSD ZFS
+│   └── Makefile
+├── userspace/
+│   ├── game_turbo.c
+│   ├── performance.c
+│   ├── package_manager.c     # Ubuntu APT-like
+│   ├── steam_bigpicture.c    # Steam OS Mode
+│   └── Makefile
+├── webui/                    # UI HÍBRIDA
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+├── scripts/
+│   ├── build.sh
+│   ├── run.sh
+│   ├── clean.sh
+│   └── install_packages.sh
+└── README.md
+```
+
+---
+
+## 🪟 INTERFACE COMPLETA - Fusão de 7 Estilos
+
+### `webui/index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbis OS Ultimate - 7 em 1</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============================================
+     MACOS - MENU BAR (Topo)
+     ============================================ -->
+<div class="menu-bar">
+    <div class="menu-left">
+        <span class="apple-logo"></span>
+        <span class="menu-item">Orbis OS</span>
+        <span class="menu-item">Arquivo</span>
+        <span class="menu-item">Editar</span>
+        <span class="menu-item">Visualizar</span>
+        <span class="menu-item">Jogos</span>
+        <span class="menu-item">Ajuda</span>
+    </div>
+    <div class="menu-right">
+        <span class="menu-time" id="menuTime">10:30</span>
+        <span class="menu-battery">🔋 100%</span>
+        <span class="menu-wifi">📶</span>
+        <span class="menu-control">🔄</span>
+    </div>
+</div>
+
+<!-- ============================================
+     STEAM OS - BIG PICTURE MODE (Toggle)
+     ============================================ -->
+<div class="steam-overlay" id="steamOverlay">
+    <div class="steam-header">
+        <h1>🎮 STEAM BIG PICTURE</h1>
+        <button class="steam-close" onclick="toggleSteamMode()">✕</button>
+    </div>
+    <div class="steam-grid">
+        <div class="steam-game" onclick="launchGame('Cyberpunk 2077')">
+            <div class="steam-game-icon">🎯</div>
+            <span>Cyberpunk 2077</span>
+        </div>
+        <div class="steam-game" onclick="launchGame('Minecraft')">
+            <div class="steam-game-icon">⛏️</div>
+            <span>Minecraft</span>
+        </div>
+        <div class="steam-game" onclick="launchGame('Forza Horizon 5')">
+            <div class="steam-game-icon">🏎️</div>
+            <span>Forza Horizon 5</span>
+        </div>
+        <div class="steam-game" onclick="launchGame('GTA V')">
+            <div class="steam-game-icon">🚗</div>
+            <span>GTA V</span>
+        </div>
+        <div class="steam-game" onclick="launchGame('Fortnite')">
+            <div class="steam-game-icon">🔫</div>
+            <span>Fortnite</span>
+        </div>
+        <div class="steam-game" onclick="launchGame('Elden Ring')">
+            <div class="steam-game-icon">⚔️</div>
+            <span>Elden Ring</span>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     WINDOWS 11 - TASKBAR (Inferior)
+     ============================================ -->
+<div class="taskbar">
+    <div class="taskbar-left">
+        <button class="start-btn" onclick="toggleStartMenu()">
+            <span class="start-icon">⊞</span>
+        </button>
+        <button class="taskbar-btn" onclick="openSearch()">🔍</button>
+        <button class="taskbar-btn" onclick="openApp('Files')">📁</button>
+        <button class="taskbar-btn" onclick="openApp('Browser')">🌐</button>
+        <button class="taskbar-btn" onclick="toggleSteamMode()">🎮</button>
+        <button class="taskbar-btn" onclick="openApp('Terminal')">⌨️</button>
+    </div>
+    
+    <div class="taskbar-center">
+        <div class="taskbar-apps">
+            <span class="active-app">🟢 Orbis OS Ultimate</span>
+            <span class="active-app">🎮 Steam</span>
+            <span class="active-app">💬 Discord</span>
+        </div>
+    </div>
+    
+    <div class="taskbar-right">
+        <button class="taskbar-btn" onclick="toggleWidgets()">📊</button>
+        <button class="taskbar-btn" onclick="toggleAI()">🤖</button>
+        <div class="system-icons">
+            <span>🔊</span>
+            <span>📶</span>
+            <span>🔋</span>
+        </div>
+        <div class="clock" id="clock">10:30</div>
+        <div class="date" id="date">20/05/2026</div>
+    </div>
+</div>
+
+<!-- ============================================
+     START MENU - Windows 11 + Ubuntu
+     ============================================ -->
+<div class="start-menu" id="startMenu">
+    <div class="start-header">
+        <div class="start-user">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+                <span class="user-name">OrbisUser</span>
+                <span class="user-status">🟢 Online</span>
+            </div>
+        </div>
+        <button class="start-power">⏻</button>
+    </div>
+    
+    <div class="start-search">
+        <input type="text" placeholder="🔍 Pesquisar apps, jogos..." id="startSearch" oninput="filterStartMenu()">
+    </div>
+    
+    <!-- Ubuntu-style App Categories -->
+    <div class="start-categories">
+        <button class="cat-btn active" onclick="filterCategory('all')">Todos</button>
+        <button class="cat-btn" onclick="filterCategory('games')">🎮 Jogos</button>
+        <button class="cat-btn" onclick="filterCategory('apps')">📦 Apps</button>
+        <button class="cat-btn" onclick="filterCategory('system')">⚙️ Sistema</button>
+        <button class="cat-btn" onclick="filterCategory('ai')">🤖 AI</button>
+    </div>
+    
+    <div class="start-pinned">
+        <h4>📌 Fixados</h4>
+        <div class="pinned-grid">
+            <div class="pinned-item" onclick="openApp('Game Center')">🎮 Game Center</div>
+            <div class="pinned-item" onclick="openApp('Steam')">🕹️ Steam</div>
+            <div class="pinned-item" onclick="openApp('Discord')">💬 Discord</div>
+            <div class="pinned-item" onclick="openApp('OBS')">📹 OBS</div>
+            <div class="pinned-item" onclick="openApp('AI Hub')">🤖 AI Hub</div>
+            <div class="pinned-item" onclick="openApp('Browser')">🌐 Edge</div>
+        </div>
+    </div>
+    
+    <div class="start-all-apps">
+        <h4>📦 Todos os Apps</h4>
+        <div class="apps-list" id="appsList">
+            <div class="app-item" data-category="games">🎮 Game Center</div>
+            <div class="app-item" data-category="games">🕹️ Steam</div>
+            <div class="app-item" data-category="games">🎯 Cyberpunk 2077</div>
+            <div class="app-item" data-category="games">⛏️ Minecraft</div>
+            <div class="app-item" data-category="games">🏎️ Forza Horizon 5</div>
+            <div class="app-item" data-category="apps">💬 Discord</div>
+            <div class="app-item" data-category="apps">📹 OBS Studio</div>
+            <div class="app-item" data-category="apps">🌐 Browser</div>
+            <div class="app-item" data-category="apps">📁 Files</div>
+            <div class="app-item" data-category="system">⚙️ Settings</div>
+            <div class="app-item" data-category="system">⌨️ Terminal</div>
+            <div class="app-item" data-category="system">📦 Package Manager</div>
+            <div class="app-item" data-category="ai">🤖 AI Hub</div>
+            <div class="app-item" data-category="ai">🧠 Orbis Assistant</div>
+            <div class="app-item" data-category="games">🛒 Store</div>
+            <div class="app-item" data-category="apps">☁️ Cloud Gaming</div>
+            <div class="app-item" data-category="apps">🎨 Creator Mode</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     DESKTOP PRINCIPAL
+     ============================================ -->
+<div class="desktop">
+    
+    <!-- Ubuntu-style Top Bar (integrado) -->
+    <div class="ubuntu-topbar">
+        <div class="ubuntu-activities">Atividades</div>
+        <div class="ubuntu-date">Qua 20 Maio 2026</div>
+        <div class="ubuntu-status">
+            <span>🔊 80%</span>
+            <span>📶</span>
+            <span>🔋 100%</span>
+        </div>
+    </div>
+
+    <!-- Widgets macOS Style -->
+    <div class="widgets-panel" id="widgetsPanel">
+        <div class="widget weather">☀️ 28°C</div>
+        <div class="widget news">📰 Últimas Notícias</div>
+        <div class="widget calendar">📅 20/05/2026</div>
+        <div class="widget stock">📈 BTC $65,432</div>
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <span>🧠 Orbis AI Assistant</span>
+            <button onclick="toggleAI()">✕</button>
+        </div>
+        <div class="ai-messages">
+            <div class="ai-msg">👋 Olá! Como posso ajudar você hoje?</div>
+            <div class="ai-msg user">Jogar algo?</div>
+            <div class="ai-msg">🎮 Que tal Cyberpunk 2077? FPS está em 144!</div>
+        </div>
+        <div class="ai-input">
+            <input type="text" placeholder="Pergunte algo...">
+            <button>➤</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="desktop-content">
+        
+        <!-- Search Bar (Windows 11 + macOS) -->
+        <div class="search-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Spotlight Search - Apps, Games, Files..." id="globalSearch" oninput="searchGlobal()">
+                <span class="search-shortcut">⌘+Espaço</span>
+            </div>
+        </div>
+
+        <!-- ===== UBUNTU DASH / DOCK ===== -->
+        <div class="ubuntu-dock">
+            <div class="dock-item" onclick="openApp('Files')">📁</div>
+            <div class="dock-item" onclick="openApp('Browser')">🌐</div>
+            <div class="dock-item" onclick="openApp('Steam')">🕹️</div>
+            <div class="dock-item" onclick="openApp('Discord')">💬</div>
+            <div class="dock-item" onclick="openApp('Terminal')">⌨️</div>
+            <div class="dock-item" onclick="openApp('Settings')">⚙️</div>
+            <div class="dock-item" onclick="toggleSteamMode()">🎮</div>
+        </div>
+
+        <!-- ===== QUICK ACTIONS (Windows 11 Style) ===== -->
+        <div class="quick-actions">
+            <div class="quick-card" onclick="enableGameTurbo()">
+                <span class="quick-icon">⚡</span>
+                <span class="quick-label">Game Turbo</span>
+                <span class="quick-status" id="turboStatus">🔴 Off</span>
+            </div>
+            <div class="quick-card" onclick="enableHyperMode()">
+                <span class="quick-icon">🚀</span>
+                <span class="quick-label">Hyper Mode</span>
+                <span class="quick-status" id="hyperStatus">🔴 Off</span>
+            </div>
+            <div class="quick-card" onclick="openAI()">
+                <span class="quick-icon">🤖</span>
+                <span class="quick-label">AI Hub</span>
+                <span class="quick-status">🟢 Pronto</span>
+            </div>
+            <div class="quick-card" onclick="openCreatorMode()">
+                <span class="quick-icon">🎨</span>
+                <span class="quick-label">Creator Mode</span>
+                <span class="quick-status">⚪ Off</span>
+            </div>
+            <div class="quick-card" onclick="openCloudGaming()">
+                <span class="quick-icon">☁️</span>
+                <span class="quick-label">Cloud Gaming</span>
+                <span class="quick-status">🔵 Conectar</span>
+            </div>
+            <div class="quick-card" onclick="toggleSteamMode()">
+                <span class="quick-icon">🎮</span>
+                <span class="quick-label">Steam Big Picture</span>
+                <span class="quick-status">🟢 Ativo</span>
+            </div>
+            <div class="quick-card" onclick="openPackageManager()">
+                <span class="quick-icon">📦</span>
+                <span class="quick-label">Package Manager</span>
+                <span class="quick-status">📦 APT</span>
+            </div>
+        </div>
+
+        <!-- ===== APPS GRID (Windows 11 + macOS) ===== -->
+        <div class="apps-section">
+            <div class="section-header">
+                <h3>📦 Aplicativos</h3>
+                <div class="section-actions">
+                    <span class="view-mode" onclick="toggleView()">☰</span>
+                    <span class="see-all" onclick="showAllApps()">Ver todos →</span>
+                </div>
+            </div>
+            <div class="apps-grid" id="appsGrid">
+                <div class="app-card" onclick="openApp('Game Center')">
+                    <div class="app-icon">🎮</div>
+                    <div class="app-name">Game Center</div>
+                    <div class="app-type">Jogos</div>
+                </div>
+                <div class="app-card" onclick="openApp('Steam')">
+                    <div class="app-icon">🕹️</div>
+                    <div class="app-name">Steam</div>
+                    <div class="app-type">Jogos</div>
+                </div>
+                <div class="app-card" onclick="openApp('Discord')">
+                    <div class="app-icon">💬</div>
+                    <div class="app-name">Discord</div>
+                    <div class="app-type">Social</div>
+                </div>
+                <div class="app-card" onclick="openApp('OBS Studio')">
+                    <div class="app-icon">📹</div>
+                    <div class="app-name">OBS Studio</div>
+                    <div class="app-type">Streaming</div>
+                </div>
+                <div class="app-card" onclick="openApp('Browser')">
+                    <div class="app-icon">🌐</div>
+                    <div class="app-name">Browser</div>
+                    <div class="app-type">Navegador</div>
+                </div>
+                <div class="app-card" onclick="openApp('Files')">
+                    <div class="app-icon">📁</div>
+                    <div class="app-name">Files</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('Terminal')">
+                    <div class="app-icon">⌨️</div>
+                    <div class="app-name">Terminal</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('Settings')">
+                    <div class="app-icon">⚙️</div>
+                    <div class="app-name">Settings</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('Store')">
+                    <div class="app-icon">🛒</div>
+                    <div class="app-name">Store</div>
+                    <div class="app-type">Loja</div>
+                </div>
+                <div class="app-card" onclick="openApp('AI Hub')">
+                    <div class="app-icon">🤖</div>
+                    <div class="app-name">AI Hub</div>
+                    <div class="app-type">Inteligência</div>
+                </div>
+                <div class="app-card" onclick="openApp('Cloud Gaming')">
+                    <div class="app-icon">☁️</div>
+                    <div class="app-name">Cloud Gaming</div>
+                    <div class="app-type">Jogos</div>
+                </div>
+                <div class="app-card" onclick="openApp('Creator Mode')">
+                    <div class="app-icon">🎨</div>
+                    <div class="app-name">Creator Mode</div>
+                    <div class="app-type">Criador</div>
+                </div>
+                <div class="app-card" onclick="openApp('Package Manager')">
+                    <div class="app-icon">📦</div>
+                    <div class="app-name">Package Manager</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+                <div class="app-card" onclick="openApp('ZFS Manager')">
+                    <div class="app-icon">💾</div>
+                    <div class="app-name">ZFS Manager</div>
+                    <div class="app-type">Sistema</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RECENTLY PLAYED (Steam OS Style) ===== -->
+        <div class="recent-section">
+            <div class="section-header">
+                <h3>🕹️ Recentemente Jogados</h3>
+                <span class="see-all" onclick="showAllRecent()">Ver todos →</span>
+            </div>
+            <div class="recent-grid">
+                <div class="recent-card" onclick="launchGame('Cyberpunk 2077')">
+                    <div class="recent-icon">🎯</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Cyberpunk 2077</div>
+                        <div class="recent-time">Há 2 horas • 144 FPS</div>
+                    </div>
+                    <span class="recent-badge">🟢 Jogando</span>
+                </div>
+                <div class="recent-card" onclick="launchGame('Minecraft')">
+                    <div class="recent-icon">⛏️</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Minecraft</div>
+                        <div class="recent-time">Há 5 horas • 120 FPS</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('Forza Horizon 5')">
+                    <div class="recent-icon">🏎️</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Forza Horizon 5</div>
+                        <div class="recent-time">Há 1 dia • 90 FPS</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('Fortnite')">
+                    <div class="recent-icon">🔫</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Fortnite</div>
+                        <div class="recent-time">Há 2 dias • 120 FPS</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('GTA V')">
+                    <div class="recent-icon">🚗</div>
+                    <div class="recent-info">
+                        <div class="recent-name">GTA V</div>
+                        <div class="recent-time">Há 3 dias • 60 FPS</div>
+                    </div>
+                </div>
+                <div class="recent-card" onclick="launchGame('Elden Ring')">
+                    <div class="recent-icon">⚔️</div>
+                    <div class="recent-info">
+                        <div class="recent-name">Elden Ring</div>
+                        <div class="recent-time">Há 4 dias • 60 FPS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BAZZITE - GAMING OPTIMIZATIONS ===== -->
+        <div class="bazzite-section">
+            <div class="section-header">
+                <h3>⚡ Bazzite Gaming Optimizations</h3>
+                <span class="see-all">🔧 Configurar</span>
+            </div>
+            <div class="bazzite-grid">
+                <div class="bazzite-card">
+                    <span class="bazzite-icon">🎮</span>
+                    <span class="bazzite-label">Game Mode</span>
+                    <span class="bazzite-status">🟢 Ativo</span>
+                </div>
+                <div class="bazzite-card">
+                    <span class="bazzite-icon">🔄</span>
+                    <span class="bazzite-label">Frame Pacing</span>
+                    <span class="bazzite-status">🟢 Ativo</span>
+                </div>
+                <div class="bazzite-card">
+                    <span class="bazzite-icon">⚡</span>
+                    <span class="bazzite-label">Performance Mode</span>
+                    <span class="bazzite-status">🟢 Ativo</span>
+                </div>
+                <div class="bazzite-card">
+                    <span class="bazzite-icon">💾</span>
+                    <span class="bazzite-label">VRAM Optimizer</span>
+                    <span class="bazzite-status">🟢 Ativo</span>
+                </div>
+                <div class="bazzite-card">
+                    <span class="bazzite-icon">🌐</span>
+                    <span class="bazzite-label">Network Boost</span>
+                    <span class="bazzite-status">🟢 Ativo</span>
+                </div>
+                <div class="bazzite-card">
+                    <span class="bazzite-icon">🔒</span>
+                    <span class="bazzite-label">Immutable Base</span>
+                    <span class="bazzite-status">🟢 Protegido</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FREEBSD - SECURITY & NETWORK ===== -->
+        <div class="freebsd-section">
+            <div class="section-header">
+                <h3>🔒 FreeBSD Security & Network</h3>
+                <span class="see-all">🌐 Configurar</span>
+            </div>
+            <div class="freebsd-grid">
+                <div class="freebsd-card">
+                    <span class="freebsd-icon">🛡️</span>
+                    <span>ZFS Filesystem</span>
+                    <span class="freebsd-status">✅ Ativo</span>
+                </div>
+                <div class="freebsd-card">
+                    <span class="freebsd-icon">🔐</span>
+                    <span>Jail Sandbox</span>
+                    <span class="freebsd-status">✅ Ativo</span>
+                </div>
+                <div class="freebsd-card">
+                    <span class="freebsd-icon">🌐</span>
+                    <span>Network Stack</span>
+                    <span class="freebsd-status">✅ Otimizado</span>
+                </div>
+                <div class="freebsd-card">
+                    <span class="freebsd-icon">💾</span>
+                    <span>ZFS Snapshot</span>
+                    <span class="freebsd-status">✅ Configurado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         RIGHT PANEL - Performance + AI + Settings
+         ============================================ -->
+    <div class="right-panel">
+        
+        <!-- Performance Card -->
+        <div class="panel-card performance-card">
+            <div class="panel-header">
+                <h3>📊 Performance</h3>
+                <span class="panel-badge">🟢 Ao vivo</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🎮 FPS</span>
+                <span class="stat-value fps" id="fpsValue">144</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">💻 CPU</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 42%; background: linear-gradient(90deg, #00b4d8, #0077b6);"></div>
+                </div>
+                <span class="stat-value" id="cpuValue">42%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🖥️ GPU</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 58%; background: linear-gradient(90deg, #7209b7, #3f37c9);"></div>
+                </div>
+                <span class="stat-value" id="gpuValue">58%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🧠 RAM</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 67%; background: linear-gradient(90deg, #f72585, #b5179e);"></div>
+                </div>
+                <span class="stat-value" id="ramValue">8.0 GB</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">💾 ZFS Cache</span>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" style="width: 45%; background: linear-gradient(90deg, #ff6b6b, #ee5a24);"></div>
+                </div>
+                <span class="stat-value">4.2 GB</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🌡️ Temperatura</span>
+                <span class="stat-value" style="color: #f72585;">65°C</span>
+            </div>
+        </div>
+
+        <!-- Game Turbo Card -->
+        <div class="panel-card turbo-card">
+            <div class="panel-header">
+                <h3>⚡ Game Turbo</h3>
+                <span class="panel-badge">🚀 Otimizar</span>
+            </div>
+            <button class="turbo-btn" onclick="enableGameTurbo()">
+                <span class="btn-icon">⚡</span>
+                Ativar Hyper Mode
+            </button>
+            <div class="turbo-features">
+                <div class="turbo-feature"><span>✅</span> CPU Boost</div>
+                <div class="turbo-feature"><span>✅</span> GPU Boost</div>
+                <div class="turbo-feature"><span>✅</span> RAM Cleaner</div>
+                <div class="turbo-feature"><span>✅</span> Low Latency</div>
+                <div class="turbo-feature"><span>✅</span> Network Priority</div>
+                <div class="turbo-feature"><span>✅</span> ZFS Optimizer</div>
+            </div>
+            <div class="turbo-status" id="turboStatusText">Status: Standby</div>
+        </div>
+
+        <!-- AI Card -->
+        <div class="panel-card ai-card">
+            <div class="panel-header">
+                <h3>🧠 Orbis AI</h3>
+                <span class="panel-badge">🟢 Online</span>
+            </div>
+            <div class="ai-status">
+                <span class="ai-dot"></span>
+                "Pronto para ajudar! 🎯"
+            </div>
+            <div class="ai-suggestions">
+                <div class="ai-suggestion" onclick="askAI('Otimizar para Cyberpunk')">🎮 Otimizar Cyberpunk</div>
+                <div class="ai-suggestion" onclick="askAI('Melhorar FPS')">⚡ Melhorar FPS</div>
+                <div class="ai-suggestion" onclick="askAI('Configurar ZFS')">💾 Configurar ZFS</div>
+            </div>
+            <button class="ai-btn" onclick="askAI()">💬 Perguntar ao AI</button>
+        </div>
+
+        <!-- Quick Settings (Windows 11 + Ubuntu) -->
+        <div class="panel-card quick-settings">
+            <div class="panel-header">
+                <h3>⚙️ Configurações Rápidas</h3>
+            </div>
+            <div class="quick-toggle">
+                <span>🌐 Wi-Fi</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>📶 Bluetooth</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>🌙 Modo Noturno</span>
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>🎮 Modo Jogo</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>🔒 ZFS Encryption</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="quick-toggle">
+                <span>📦 Auto Updates</span>
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- System Info (Ubuntu + FreeBSD) -->
+        <div class="panel-card system-info">
+            <div class="panel-header">
+                <h3>💻 Sistema</h3>
+            </div>
+            <div class="sys-info-item">
+                <span>OS:</span>
+                <span class="sys-value">Orbis OS Ultimate v3.0</span>
+            </div>
+            <div class="sys-info-item">
+                <span>Kernel:</span>
+                <span class="sys-value">6.8.0-orbis-custom</span>
+            </div>
+            <div class="sys-info-item">
+                <span>Base:</span>
+                <span class="sys-value">Ubuntu 24.04 LTS + FreeBSD 14.0</span>
+            </div>
+            <div class="sys-info-item">
+                <span>Filesystem:</span>
+                <span class="sys-value">ZFS (FreeBSD) + Ext4</span>
+            </div>
+            <div class="sys-info-item">
+                <span>Gaming:</span>
+                <span class="sys-value">Steam OS + Bazzite</span>
+            </div>
+            <div class="sys-info-item">
+                <span>Uptime:</span>
+                <span class="sys-value">2h 34m</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     NOTIFICATION (Windows 11 Style)
+     ============================================ -->
+<div class="notification" id="notification">
+    <div class="notif-content">
+        <span class="notif-icon">🔔</span>
+        <span class="notif-text" id="notifText">Notificação</span>
+    </div>
+</div>
+
+<!-- ============================================
+     PACKAGE MANAGER (Ubuntu APT Style)
+     ============================================ -->
+<div class="package-manager" id="packageManager">
+    <div class="pkg-header">
+        <h2>📦 Package Manager</h2>
+        <button onclick="closePackageManager()">✕</button>
+    </div>
+    <div class="pkg-search">
+        <input type="text" placeholder="🔍 Buscar pacotes...">
+        <button>🔍</button>
+    </div>
+    <div class="pkg-list">
+        <div class="pkg-item">
+            <span>steam</span>
+            <span class="pkg-version">1.0.0.78</span>
+            <span class="pkg-status">✅ Instalado</span>
+        </div>
+        <div class="pkg-item">
+            <
